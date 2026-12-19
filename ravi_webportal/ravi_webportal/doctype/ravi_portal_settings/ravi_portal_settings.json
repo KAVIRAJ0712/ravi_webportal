@@ -1,0 +1,208 @@
+{
+ "actions": [],
+ "creation": "2026-11-25 16:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "store_section",
+  "company",
+  "warehouse",
+  "column_break_store",
+  "root_item_group",
+  "require_safety_stock",
+  "hide_unpriced_products",
+  "products_per_group",
+  "cart_section",
+  "delivery_days",
+  "column_break_cart",
+  "send_order_confirmation",
+  "enquiry_notification_email",
+  "charges_section",
+  "taxes_and_charges",
+  "column_break_charges",
+  "shipping_rule",
+  "contact_section",
+  "instagram_url",
+  "facebook_url",
+  "column_break_social",
+  "twitter_url",
+  "youtube_url"
+ ],
+ "fields": [
+  {
+   "fieldname": "store_section",
+   "fieldtype": "Section Break",
+   "label": "Store"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "description": "Website orders are booked against this warehouse (when it is not a group). Stock does not limit what distributors can order.",
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Warehouse",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_store",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Items with Show on Website ticked in this Item Group or the groups under it appear on the portal home page. Each child of this group is a category with its own section; the category's children are the filter chips in that section, and Items deeper down appear under their chip.",
+   "fieldname": "root_item_group",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Website Item Groups Root",
+   "options": "Item Group",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "description": "Products appear on the portal, and can be ordered, only when the Item's Safety Stock (Item \u2192 Inventory) is above 0. Untick to show every website item.",
+   "fieldname": "require_safety_stock",
+   "fieldtype": "Check",
+   "label": "Only Show Items with Safety Stock"
+  },
+  {
+   "default": "1",
+   "description": "Each distributor sees only the products their own price list (and pricing rules) give a price. Untick to show the rest too, marked Price Unavailable and not orderable. Prices never come from Standard Selling or any list not assigned to the distributor (Customer \u2192 Default Price List, else its Customer Group's).",
+   "fieldname": "hide_unpriced_products",
+   "fieldtype": "Check",
+   "label": "Hide Products Without a Distributor Price"
+  },
+  {
+   "default": "8",
+   "description": "Products each category shows on the home page before its View All button.",
+   "fieldname": "products_per_group",
+   "fieldtype": "Int",
+   "label": "Products per Category Before View All"
+  },
+  {
+   "fieldname": "cart_section",
+   "fieldtype": "Section Break",
+   "label": "Cart & Orders"
+  },
+  {
+   "fieldname": "column_break_cart",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "3",
+   "fieldname": "delivery_days",
+   "fieldtype": "Int",
+   "label": "Expected Delivery (days)"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_order_confirmation",
+   "fieldtype": "Check",
+   "label": "Email Order Confirmation"
+  },
+  {
+   "description": "The team is emailed here when a distributor cancels an order from the portal.",
+   "fieldname": "enquiry_notification_email",
+   "fieldtype": "Data",
+   "label": "Order Notification Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "charges_section",
+   "fieldtype": "Section Break",
+   "label": "Taxes & Shipping"
+  },
+  {
+   "description": "Applied to every cart and website order. Leave empty for no tax.",
+   "fieldname": "taxes_and_charges",
+   "fieldtype": "Link",
+   "label": "Sales Taxes and Charges Template",
+   "options": "Sales Taxes and Charges Template"
+  },
+  {
+   "fieldname": "column_break_charges",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Applied to every cart and website order. Leave empty for free shipping.",
+   "fieldname": "shipping_rule",
+   "fieldtype": "Link",
+   "label": "Shipping Rule",
+   "options": "Shipping Rule"
+  },
+  {
+   "description": "Shown as icons in the portal footer. Leave a link empty to hide its icon.",
+   "fieldname": "contact_section",
+   "fieldtype": "Section Break",
+   "label": "Social Links"
+  },
+  {
+   "fieldname": "instagram_url",
+   "fieldtype": "Data",
+   "label": "Instagram URL",
+   "options": "URL"
+  },
+  {
+   "fieldname": "facebook_url",
+   "fieldtype": "Data",
+   "label": "Facebook URL",
+   "options": "URL"
+  },
+  {
+   "fieldname": "column_break_social",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "twitter_url",
+   "fieldtype": "Data",
+   "label": "X / Twitter URL",
+   "options": "URL"
+  },
+  {
+   "fieldname": "youtube_url",
+   "fieldtype": "Data",
+   "label": "YouTube URL",
+   "options": "URL"
+  }
+ ],
+ "issingle": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-18 16:24:05.472307",
+ "modified_by": "Administrator",
+ "module": "Ravi Webportal",
+ "name": "Ravi Portal Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Website Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Sales Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

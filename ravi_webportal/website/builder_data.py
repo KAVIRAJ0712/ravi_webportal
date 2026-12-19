@@ -3,7 +3,7 @@
 Bindings read these keys as `ravi_webportal.<key>`. Bound text renders as raw HTML, so every
 value that comes from a document is escaped here, except Text Editor content (sanitised on save).
 
-Every page gets `nav` for the header (the Item Groups on the home page and the distributor's
+Every portal page (under /dealer) gets `nav` for the header (the Item Groups on the home page and the distributor's
 outstanding balance). It is the viewer's own data, so Builder renders these pages per request:
 it never caches a page that has page data.
 """
@@ -19,6 +19,7 @@ from ravi_webportal.shop.cart import cart_quantities
 from ravi_webportal.shop.catalog import Catalog, card_price
 from ravi_webportal.shop.pricing import get_distributor
 from ravi_webportal.shop.settings import products_per_group
+from ravi_webportal.shop.utils import PORTAL_ROUTE
 
 class PageContext:
 	"""What a page's data is built from: the viewer, their cart and the catalogue priced for them,
@@ -48,12 +49,21 @@ class PageContext:
 
 
 def get_page_data(page) -> dict:
+	route = (page.route or "").strip("/")
+	# Builder asks every app about every page, and never caches a page that gets data: the Ravi
+	# Products website's pages get none from the portal, so they stay cached
+	if not is_portal_route(route):
+		return {}
 	ensure_csrf_token()
 	context = PageContext()
-	provider = PROVIDERS.get((page.route or "").strip("/"))
+	provider = PROVIDERS.get(route)
 	data = provider(context) if provider else {}
 	data["nav"] = nav(context)
 	return data
+
+
+def is_portal_route(route: str) -> bool:
+	return route == PORTAL_ROUTE or route.startswith(PORTAL_ROUTE + "/")
 
 
 def ensure_csrf_token() -> None:
@@ -216,8 +226,8 @@ def account(context: PageContext) -> dict:
 
 
 PROVIDERS = {
-	"home": home,
-	"wishlist": wishlist,
-	"account": account,
-	"account/login": login,
+	PORTAL_ROUTE: home,
+	f"{PORTAL_ROUTE}/wishlist": wishlist,
+	f"{PORTAL_ROUTE}/account": account,
+	f"{PORTAL_ROUTE}/account/login": login,
 }

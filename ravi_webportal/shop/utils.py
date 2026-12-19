@@ -12,6 +12,14 @@ MAX_PAGE_LENGTH = 101
 SLUG_PATTERN = re.compile(r"[^a-z0-9]+")
 PHONE_PATTERN = re.compile(r"^\+?[0-9][0-9\s\-()]{6,19}$")
 INDIA_PINCODE_PATTERN = re.compile(r"^[1-9][0-9]{5}$")
+# the portal's pages live under /dealer, beside the Ravi Products website (hooks.py)
+PORTAL_ROUTE = "dealer"
+
+
+def portal_url(path: str = "") -> str:
+	"""A portal page's address: portal_url("cart") is /dealer/cart, portal_url() the portal's home."""
+	path = path.strip("/")
+	return f"/{PORTAL_ROUTE}/{path}" if path else f"/{PORTAL_ROUTE}"
 
 
 def slugify(text: str) -> str:

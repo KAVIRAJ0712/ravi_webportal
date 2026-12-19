@@ -16,15 +16,27 @@ bench get-app https://github.com/KAVIRAJ0712/ravi_webportal --branch main
 bench --site $SITE install-app ravi_webportal
 ```
 
+#### Beside the Ravi Products website
+
+The portal lives under `/dealer`: `/dealer` is its home page, then `/dealer/cart`, `/dealer/wishlist`,
+`/dealer/account` (orders, invoices, log in) and so on. The rest of the site belongs to the Ravi
+Products website (the `ravi_products` app), which can be installed on the same site. The two share
+no records: the portal has its own settings (Ravi Portal Settings), workspace (Ravi Portal), Builder
+components ("Ravi Portal Header" and the others) and client scripts ("Ravi Portal Core JS" and the
+others), and gives page data only to its own pages, so the website's pages stay cached.
+Distributors (the Customer role) land on `/dealer` when they log in.
+
 #### Sites that had the portal in another app
 
 The portal lived in the `ravi_products` app, then in `rp_vintrosys`, as the module "Ravi Products".
 Installing this app on such a site takes the portal over (`setup/take_over.py`): the module becomes
-"Ravi Webportal" with its DocTypes and data, and the Builder pages, scripts and project folder are
-re-filed under this app. First update the old app to a version without the portal, or remove it with
-`bench --site $SITE remove-from-installed-apps <app>`; the install refuses while an installed app
-still ships the "Ravi Products" module. Do not run `bench migrate` between removing the old app's
-code and installing this app: Frappe would delete the portal's DocTypes as orphans.
+"Ravi Webportal" with its DocTypes and data, "Ravi Shop Settings" becomes "Ravi Portal Settings",
+and the Builder pages, scripts and project folder are re-filed under this app. First update the old
+app to a version without the portal, or remove it with `bench --site $SITE remove-from-installed-apps
+<app>`; the install refuses while an installed app's "Ravi Products" module still ships the portal.
+A "Ravi Products" module without it (the website) is left alone. Do not run `bench migrate` between
+removing the old app's code and installing this app: Frappe would delete the portal's DocTypes as
+orphans.
 
 Never `uninstall-app ravi_webportal` on a site with real data: uninstalling deletes the module's
 DocTypes and their records.

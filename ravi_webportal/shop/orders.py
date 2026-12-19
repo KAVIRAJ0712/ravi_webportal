@@ -8,7 +8,7 @@ from frappe.utils import cint, escape_html, flt, formatdate, strip_html_tags
 from ravi_webportal.shop import pricing
 from ravi_webportal.shop.catalog import PLACEHOLDER_IMAGE
 from ravi_webportal.shop.settings import get_settings
-from ravi_webportal.shop.utils import PAGE_LENGTH, elevated, money
+from ravi_webportal.shop.utils import PAGE_LENGTH, elevated, money, portal_url
 
 TAX_ROW_FIELDS = (
 	"charge_type",
@@ -120,8 +120,8 @@ def order_row(so) -> dict:
 	total = flt(so.rounded_total) or flt(so.grand_total)
 	return {
 		"name": so.name,
-		# names hold slashes (SO/2627/1643): hooks.py routes /account/orders/<path:order> to the page
-		"url": "/account/orders/" + quote(so.name, safe="/"),
+		# names hold slashes (SO/2627/1643): hooks.py routes /dealer/account/orders/<path:order> to the page
+		"url": portal_url("account/orders/" + quote(so.name, safe="/")),
 		"date": formatdate(so.transaction_date),
 		"status": status["label"],
 		"state": status["state"],

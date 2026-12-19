@@ -1,2 +1,2 @@
 if frappe.session.user == "Guest":
-	redirect("/account/login?redirect-to=/account/invoices")
+	redirect("/dealer/account/login?redirect-to=/dealer/account/invoices")

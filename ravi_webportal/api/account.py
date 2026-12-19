@@ -7,7 +7,14 @@ from ravi_webportal.shop import addresses, invoices, orders
 from ravi_webportal.shop.customer import get_customer, profile, require_customer
 from ravi_webportal.shop.customer import update_profile as save_profile
 from ravi_webportal.shop.settings import get_settings
-from ravi_webportal.shop.utils import PAGE_LENGTH, clean_phone, clean_text, page_bounds, require_login
+from ravi_webportal.shop.utils import (
+	PAGE_LENGTH,
+	clean_phone,
+	clean_text,
+	page_bounds,
+	portal_url,
+	require_login,
+)
 
 
 @frappe.whitelist(methods=["GET"])
@@ -98,7 +105,7 @@ def download_invoice(name: str) -> None:
 				escape_html(name)
 			),
 			http_status_code=503,
-			primary_action="/account/invoices",
+			primary_action=portal_url("account/invoices"),
 			primary_label=_("Back to Invoices"),
 		)
 		return

@@ -1,2 +1,2 @@
 if frappe.session.user == "Guest":
-	redirect("/account/login?redirect-to=/account/orders/" + (frappe.form_dict.get("order") or ""))
+	redirect("/dealer/account/login?redirect-to=/dealer/account/orders/" + (frappe.form_dict.get("order") or ""))

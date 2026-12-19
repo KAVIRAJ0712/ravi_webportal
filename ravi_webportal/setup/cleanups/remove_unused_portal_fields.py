@@ -1,6 +1,6 @@
 """Products have no pages of their own and the portal shows no flags, descriptions or galleries, so the
 Item fields for them go: Website URL Slug, Featured / Best Seller / New Product, Short Description,
-Ingredients and the Image Gallery (with its Ravi Product Image table). Ravi Shop Settings' Customer
+Ingredients and the Image Gallery (with its Ravi Product Image table). Ravi Portal Settings' Customer
 Group and Territory, which nothing read since the portal stopped creating Customers, go too."""
 
 import frappe
@@ -18,7 +18,7 @@ FIELDS = (
 	"ravi_gallery_section",
 	"ravi_gallery",
 )
-SETTINGS = "Ravi Shop Settings"
+SETTINGS = "Ravi Portal Settings"
 SETTINGS_FIELDS = ("customer_group", "territory")
 
 

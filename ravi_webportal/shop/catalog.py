@@ -7,7 +7,7 @@ from frappe.utils import cint, cstr, escape_html, flt
 
 from ravi_webportal.shop.pricing import PriceBook, get_distributor, quote_key
 from ravi_webportal.shop.settings import get_currency, get_settings
-from ravi_webportal.shop.utils import money, slugify
+from ravi_webportal.shop.utils import money, portal_url, slugify
 
 PLACEHOLDER_IMAGE = "/assets/ravi_webportal/images/product-placeholder.svg"
 # the Item fields the home page, the cart and the wishlist read
@@ -138,7 +138,7 @@ class Catalog:
 			"label": group.item_group_name,
 			"slug": slug,
 			"anchor": SECTION_PREFIX + slug,
-			"url": f"/#{SECTION_PREFIX}{slug}",
+			"url": f"{portal_url()}#{SECTION_PREFIX}{slug}",
 			"subgroups": self.subgroup_order(group.name, subgroups),
 		}
 
@@ -193,7 +193,7 @@ class Catalog:
 
 	def section_url(self, item_group: str) -> str:
 		slug = self.section_slugs().get(item_group)
-		return f"/#{SECTION_PREFIX}{slug}" if slug else "/"
+		return f"{portal_url()}#{SECTION_PREFIX}{slug}" if slug else portal_url()
 
 	# the home page: every item that can be ordered, once, in its category's section
 

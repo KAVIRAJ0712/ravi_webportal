@@ -29,24 +29,24 @@ CHECKOUT_SCRIPT = "Ravi Checkout JS"
 def execute():
 	for fieldname in SALES_ORDER_FIELDS:
 		frappe.delete_doc("Custom Field", f"Sales Order-{fieldname}", ignore_missing=True, force=True)
-	frappe.db.delete("Singles", {"doctype": "Ravi Shop Settings", "field": ("in", SETTINGS_FIELDS)})
-	frappe.db.delete("__Auth", {"doctype": "Ravi Shop Settings", "fieldname": ("in", SETTINGS_FIELDS)})
+	frappe.db.delete("Singles", {"doctype": "Ravi Portal Settings", "field": ("in", SETTINGS_FIELDS)})
+	frappe.db.delete("__Auth", {"doctype": "Ravi Portal Settings", "fieldname": ("in", SETTINGS_FIELDS)})
 	delete_carts_without_owner()
 	for page in frappe.get_all("Builder Page", filters={"route": CHECKOUT_ROUTE}, pluck="name"):
 		frappe.delete_doc("Builder Page", page, ignore_missing=True, force=True)
 	frappe.delete_doc("Builder Client Script", CHECKOUT_SCRIPT, ignore_missing=True, force=True)
 	turn_on_safety_stock_rule()
-	frappe.clear_cache(doctype="Ravi Shop Settings")
+	frappe.clear_cache(doctype="Ravi Portal Settings")
 
 
 def turn_on_safety_stock_rule():
 	"""A new field of a settings page has no stored value until the page is saved, and an unstored
 	tick reads as off. The portal's Safety Stock rule starts on, as its default says."""
 	stored = frappe.db.sql(
-		"select 1 from `tabSingles` where doctype = 'Ravi Shop Settings' and field = 'require_safety_stock'"
+		"select 1 from `tabSingles` where doctype = 'Ravi Portal Settings' and field = 'require_safety_stock'"
 	)
 	if not stored:
-		frappe.db.set_single_value("Ravi Shop Settings", "require_safety_stock", 1)
+		frappe.db.set_single_value("Ravi Portal Settings", "require_safety_stock", 1)
 
 
 def delete_carts_without_owner():

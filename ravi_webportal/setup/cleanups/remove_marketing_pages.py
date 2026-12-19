@@ -14,7 +14,7 @@ DOCTYPES = (
 	"Ravi Instagram Post",
 	"Ravi Contact Enquiry",
 )
-SETTINGS = "Ravi Shop Settings"
+SETTINGS = "Ravi Portal Settings"
 SETTINGS_FIELDS = ("contact_email", "contact_phone", "contact_address", "google_maps_embed_url")
 
 

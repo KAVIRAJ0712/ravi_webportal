@@ -1,0 +1,12 @@
+{
+ "creation": "2026-11-25 16:41:01.624370",
+ "docstatus": 0,
+ "doctype": "Builder Client Script",
+ "idx": 0,
+ "modified": "2026-12-19 18:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "Ravi Portal Product JS",
+ "owner": "Administrator",
+ "script": "/* Ravi wishlist page: a product taken off the list leaves the page. */\n(function () {\n\t\"use strict\";\n\tconst Ravi = window.Ravi;\n\tif (!Ravi) return;\n\n\tconst wishlist = document.getElementById(\"rv-wishlist\");\n\tif (wishlist && window.events) {\n\t\twindow.events.listen(\"ravi:wishlist\", ({ itemCode, saved }) => {\n\t\t\tif (saved) return;\n\t\t\tconst card = wishlist.querySelector(`[data-item-code=\"${CSS.escape(itemCode)}\"]`);\n\t\t\tif (card) card.remove();\n\t\t\tif (!wishlist.querySelector(\"[data-item-code]\")) location.reload();\n\t\t});\n\t}\n})();\n",
+ "script_type": "JavaScript"
+}

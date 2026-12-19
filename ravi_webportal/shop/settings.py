@@ -5,7 +5,7 @@ DEFAULT_PRODUCTS_PER_GROUP = 8
 
 
 def get_settings():
-	return frappe.get_cached_doc("Ravi Shop Settings")
+	return frappe.get_cached_doc("Ravi Portal Settings")
 
 
 def get_currency(settings=None) -> str:

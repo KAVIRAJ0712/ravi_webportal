@@ -181,7 +181,7 @@ doc_events = {
 	"Customer": {"validate": "ravi_webportal.shop.customer.validate_portal_users"},
 	**{
 		doctype: _portal_price_events
-		for doctype in ("Price List", "Customer Group", "Selling Settings", "Ravi Shop Settings")
+		for doctype in ("Price List", "Customer Group", "Selling Settings", "Ravi Portal Settings")
 	},
 }
 
@@ -191,26 +191,24 @@ doc_events = {
 # storefront data for the Ravi Builder pages, read in bindings as `ravi_webportal.<key>`
 builder_page_data = ["ravi_webportal.website.builder_data.get_page_data"]
 
+# The portal lives under /dealer (its pages' routes start with it), beside the Ravi Products website,
+# which keeps the rest of the site: /, /shop, /about and the others are the website's.
+
 # Sales Order names hold slashes (SO/2627/1643), which a Builder ":order" route segment can't
 # match, so the order page is served from its own route with the whole name in form_dict.order
 website_route_rules = [
-	{"from_route": "/account/orders/<path:order>", "to_route": "account/order"},
+	{"from_route": "/dealer/account/orders/<path:order>", "to_route": "dealer/account/order"},
 ]
 
-# every product is on the home page now, in its category's section: the old products pages go there,
-# and so do the marketing pages (blog, about, contact) the portal no longer has
 website_redirects = [
-	# the portal's short address: <domain>/dealer opens the portal, /dealer/<page> that page (/dealer/cart).
-	# 302, not 301: browsers keep a 301 for good, so /dealer could never be pointed elsewhere later
-	# (?i): /Dealer too, as phones may capitalise it; Frappe matches the path without its leading slash
-	{"source": r"(?i)dealer", "target": "/home", "redirect_http_status": 302, "forward_query_parameters": True},
-	{"source": r"(?i)dealer/(.*)", "target": r"/\1", "redirect_http_status": 302, "forward_query_parameters": True},
-	{"source": "/shop", "target": "/"},
-	{"source": r"/shop/.*", "target": "/"},
-	{"source": "/blog", "target": "/"},
-	{"source": r"/blog/.*", "target": "/"},
-	{"source": "/about", "target": "/"},
-	{"source": "/contact", "target": "/"},
+	# /Dealer and /DEALER/cart too, as phones may capitalise it. Frappe matches the path without its
+	# leading slash; the lookahead leaves /dealer itself alone. 302, not 301: browsers keep a 301 for good.
+	{
+		"source": r"(?!dealer(?:/|$))(?i:dealer)(/.*)?",
+		"target": r"/dealer\1",
+		"redirect_http_status": 302,
+		"forward_query_parameters": True,
+	},
 ]
 
 # Scheduled Tasks

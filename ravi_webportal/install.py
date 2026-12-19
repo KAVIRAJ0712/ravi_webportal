@@ -5,7 +5,9 @@ from frappe.utils.nestedset import get_root_of
 from ravi_webportal.setup import take_over
 from ravi_webportal.setup.custom_fields import CUSTOM_FIELDS
 
-HOME_ROUTE = "home"
+HOME_ROUTE = "dealer"
+# the portal's home before it moved to /dealer, beside the Ravi Products website
+OLD_HOME_ROUTE = "home"
 
 
 def before_install():
@@ -29,7 +31,7 @@ def set_default_settings():
 	company = frappe.defaults.get_global_default("company") or frappe.db.get_value("Company", {}, "name")
 	if not company:
 		return
-	settings = frappe.get_single("Ravi Shop Settings")
+	settings = frappe.get_single("Ravi Portal Settings")
 	defaults = {
 		"company": company,
 		"warehouse": preferred_warehouse(company),
@@ -63,6 +65,8 @@ def preferred_warehouse(company: str) -> str | None:
 
 
 def set_customer_home_page():
-	"""Logged-in shoppers land on the storefront, not on another portal's home page."""
-	if frappe.db.exists("Role", "Customer") and not frappe.db.get_value("Role", "Customer", "home_page"):
+	"""Logged-in distributors land on the portal, not on another portal's home page."""
+	if not frappe.db.exists("Role", "Customer"):
+		return
+	if frappe.db.get_value("Role", "Customer", "home_page") in (None, "", OLD_HOME_ROUTE):
 		frappe.db.set_value("Role", "Customer", "home_page", HOME_ROUTE)
