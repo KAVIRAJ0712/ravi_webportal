@@ -1,0 +1,22 @@
+{# Frappe's Jinja does not autoescape: customer-typed values are escaped here #}
+<div style="font-family: Arial, sans-serif; color: #171717; max-width: 560px;">
+	<h2 style="color: #f06724; margin-bottom: 4px;">{{ _("Thank you for your order!") }}</h2>
+	<p>{{ _("Hello {0},").format(customer_name or "") | e }}</p>
+	<p>{{ _("We have received your order {0} submitted on {1}. Our team will review and confirm it.").format("<b>" + order.name + "</b>", order.date) }}</p>
+	<table style="width: 100%; border-collapse: collapse; margin: 16px 0;">
+		{% for line in order.lines %}
+		<tr>
+			<td style="padding: 6px 0; border-bottom: 1px solid #f3e2cf;">{{ line.item_name | e }} &times; {{ line.qty | int }}</td>
+			<td style="padding: 6px 0; border-bottom: 1px solid #f3e2cf; text-align: right;">{{ line.amount_label }}</td>
+		</tr>
+		{% endfor %}
+		<tr><td style="padding-top: 10px;">{{ _("Subtotal") }}</td><td style="text-align: right; padding-top: 10px;">{{ order.totals.subtotal_label }}</td></tr>
+		<tr><td>{{ _("Shipping") }}</td><td style="text-align: right;">{{ order.totals.shipping_label }}</td></tr>
+		<tr><td>{{ _("Tax") }}</td><td style="text-align: right;">{{ order.totals.tax_label }}</td></tr>
+		<tr><td style="font-weight: bold; padding-top: 6px;">{{ _("Total") }}</td><td style="text-align: right; font-weight: bold; padding-top: 6px;">{{ order.totals.grand_total_label }}</td></tr>
+	</table>
+	<p><b>{{ _("Status") }}:</b> {{ _("Draft, awaiting confirmation") }}</p>
+	{% if order.address %}<p><b>{{ _("Delivering to") }}:</b><br>{{ order.address | e | replace("\n", "<br>") }}</p>{% endif %}
+	<p><a href="{{ frappe.utils.get_url(order.url) }}" style="color: #f06724;">{{ _("View your order") }}</a></p>
+	<p style="color: #777; font-size: 12px;">Ravi Products &middot; Karnataka's Pride since 1966</p>
+</div>

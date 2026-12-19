@@ -1,0 +1,18 @@
+{# Frappe's Jinja does not autoescape: customer-typed values are escaped here #}
+<div style="font-family: Arial, sans-serif; color: #171717; max-width: 560px;">
+	<h2 style="color: #f06724; margin-bottom: 4px;">{{ _("Your order is cancelled") }}</h2>
+	<p>{{ _("Hello {0},").format(customer_name or "") | e }}</p>
+	<p>{{ _("As you asked, we have cancelled your order {0} submitted on {1}.").format("<b>" + order.name + "</b>", order.date) }}</p>
+	<table style="width: 100%; border-collapse: collapse; margin: 16px 0;">
+		{% for line in order.lines %}
+		<tr>
+			<td style="padding: 6px 0; border-bottom: 1px solid #f3e2cf;">{{ line.item_name | e }} &times; {{ line.qty | int }}</td>
+			<td style="padding: 6px 0; border-bottom: 1px solid #f3e2cf; text-align: right;">{{ line.amount_label }}</td>
+		</tr>
+		{% endfor %}
+		<tr><td style="font-weight: bold; padding-top: 6px;">{{ _("Total") }}</td><td style="text-align: right; font-weight: bold; padding-top: 6px;">{{ order.totals.grand_total_label }}</td></tr>
+	</table>
+	<p>{{ _("Nothing was charged for this order. If you did not ask for this, please reply to this email or contact us.") }}</p>
+	<p><a href="{{ frappe.utils.get_url('/') }}" style="color: #f06724;">{{ _("Place a new order") }}</a></p>
+	<p style="color: #777; font-size: 12px;">Ravi Products &middot; Karnataka's Pride since 1966</p>
+</div>

@@ -1,0 +1,50 @@
+### Ravi Webportal
+
+Ravi Products distributor portal: distributors sign in, see their prices and outstanding, fill an
+automatic cart and send draft Sales Orders, and follow their orders and invoices. The pages are
+Frappe Builder pages (`builder_files`), fed by `website/builder_data.py` and the `api` methods.
+Requires ERPNext (version 16) and Frappe Builder 1.40.1 or later: the pages get their data through
+Builder's `builder_page_data` hook.
+
+### Installation
+
+You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+
+```bash
+cd $PATH_TO_YOUR_BENCH
+bench get-app https://github.com/KAVIRAJ0712/ravi_webportal --branch main
+bench --site $SITE install-app ravi_webportal
+```
+
+#### Sites that had the portal in another app
+
+The portal lived in the `ravi_products` app, then in `rp_vintrosys`, as the module "Ravi Products".
+Installing this app on such a site takes the portal over (`setup/take_over.py`): the module becomes
+"Ravi Webportal" with its DocTypes and data, and the Builder pages, scripts and project folder are
+re-filed under this app. First update the old app to a version without the portal, or remove it with
+`bench --site $SITE remove-from-installed-apps <app>`; the install refuses while an installed app
+still ships the "Ravi Products" module. Do not run `bench migrate` between removing the old app's
+code and installing this app: Frappe would delete the portal's DocTypes as orphans.
+
+Never `uninstall-app ravi_webportal` on a site with real data: uninstalling deletes the module's
+DocTypes and their records.
+
+### Contributing
+
+This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
+
+```bash
+cd apps/ravi_webportal
+pre-commit install
+```
+
+Pre-commit is configured to use the following tools for checking and formatting your code:
+
+- ruff
+- eslint
+- prettier
+- pyupgrade
+
+### License
+
+mit
