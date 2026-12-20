@@ -26,6 +26,12 @@ components ("Ravi Portal Header" and the others) and client scripts ("Ravi Porta
 others), and gives page data only to its own pages, so the website's pages stay cached.
 Distributors (the Customer role) land on `/dealer` when they log in.
 
+Staff choose what distributors see on the Item form's Webportal tab (Show on Webportal, Webportal
+Display Order, Net Weight / Size), and set up categories in Item Group's Webportal section. These
+fields were once named for the website (Show on Website, `ravi_show_on_website`), a name the Ravi
+Products website used for its own catalogue; the `rename_website_fields` patch moves a site to the
+new names and keeps its ticks.
+
 #### Sites that had the portal in another app
 
 The portal lived in the `ravi_products` app, then in `rp_vintrosys`, as the module "Ravi Products".

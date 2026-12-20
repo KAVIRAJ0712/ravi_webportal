@@ -355,16 +355,16 @@ def clear_cache_for_pricing_rule(doc, method=None, *args) -> None:
 def is_portal_item(item) -> bool:
 	if not item:
 		return False
-	return bool(item.get("ravi_show_on_website")) or is_portal_item_code(item.get("variant_of"))
+	return bool(item.get("ravi_show_on_webportal")) or is_portal_item_code(item.get("variant_of"))
 
 
 def is_portal_item_code(item_code: str | None) -> bool:
-	"""An Item with Show on Website ticked, or a size (variant) of one."""
+	"""An Item with Show on Webportal ticked, or a size (variant) of one."""
 	if not item_code:
 		return False
-	row = frappe.db.get_value("Item", item_code, ["ravi_show_on_website", "variant_of"], as_dict=True)
+	row = frappe.db.get_value("Item", item_code, ["ravi_show_on_webportal", "variant_of"], as_dict=True)
 	if not row:
 		return False
-	return bool(row.ravi_show_on_website) or bool(
-		row.variant_of and frappe.db.get_value("Item", row.variant_of, "ravi_show_on_website")
+	return bool(row.ravi_show_on_webportal) or bool(
+		row.variant_of and frappe.db.get_value("Item", row.variant_of, "ravi_show_on_webportal")
 	)

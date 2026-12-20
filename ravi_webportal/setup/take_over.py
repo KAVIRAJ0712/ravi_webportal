@@ -16,9 +16,10 @@ the portal's DocTypes keep their tables and data:
 - the log of the old app's portal patches goes. Frappe marks a new app's patches as run without
   running them, so `finish`, called after install, redoes their work instead; each is safe
   to run again.
-
 - the settings, "Ravi Shop Settings" then, become "Ravi Portal Settings": the Ravi Products website
   keeps that name for its own settings.
+- in `finish`, the fields named for the website (Item → Website tab → Show on Website, and the
+  Website sections of Item Group and Sales Order) take their webportal names, with their values.
 
 Sites that never had the portal have none of these and are left as they are. Neither are sites that run
 the Ravi Products website (ravi_products, without the portal): its "Ravi Products" module stays its own,
@@ -29,6 +30,8 @@ import re
 
 import frappe
 from frappe.model.rename_doc import rename_doc
+
+from ravi_webportal.setup.custom_fields import rename_old_fields
 
 APP = "ravi_webportal"
 OLD_APPS = ("rp_vintrosys", "ravi_products")
@@ -87,6 +90,9 @@ def finish() -> None:
 	Builder generates from the records rewritten before install."""
 	for name in CLEANUPS:
 		frappe.get_attr(f"{APP}.setup.cleanups.{name}.execute")()
+	# the old app's Show on Website was the portal's: its ticks move to Show on Webportal. An install
+	# marks the patch that does this elsewhere as run without running it.
+	rename_old_fields()
 	delete_old_home_page()
 	rebuild_script_files()
 

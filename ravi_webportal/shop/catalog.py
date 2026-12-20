@@ -31,7 +31,7 @@ UNSET = object()
 
 
 def group_order(group) -> tuple[int, int]:
-	"""Website Display Order first, then the Item Group tree's order."""
+	"""Webportal Display Order first, then the Item Group tree's order."""
 	return cint(group.ravi_display_order) or UNSET_ORDER, group.lft
 
 
@@ -46,7 +46,7 @@ def claim_slug(base: str, taken: set) -> str:
 
 
 class Catalog:
-	"""Website products with the signed-in distributor's prices.
+	"""Webportal products with the signed-in distributor's prices.
 
 	An instance lives for one request and one viewer: categories, variants and prices are loaded for
 	many items at once (see `prefetch`) and reused. Prices come from ERPNext for the viewer's
@@ -68,7 +68,7 @@ class Catalog:
 		self._labels: dict[str, str] = {}
 
 	# categories: the home page has one section for each category, a child of the root Item Group
-	# (Website Item Groups Root) with an Item shown on the website anywhere under it. Inside a
+	# (Webportal Item Groups Root) with an Item shown on the webportal anywhere under it. Inside a
 	# section, products are listed sub-group by sub-group (the category's own children):
 	#
 	#     root → Straight Powders (section) → Coriander Powder (sub-group) → … → Item
@@ -77,7 +77,7 @@ class Catalog:
 	# section of the root's.
 
 	def categories(self) -> list[dict]:
-		"""Categories holding a listed product, ordered by their Website Display Order, then as in
+		"""Categories holding a listed product, ordered by their Webportal Display Order, then as in
 		the Item Group tree; each with the sub-groups that hold its listed products, in that order."""
 		if self._categories is None:
 			held = defaultdict(set)
@@ -178,7 +178,7 @@ class Catalog:
 
 	def listed_filters(self, **filters) -> dict:
 		return self.with_safety_stock(
-			{"disabled": 0, "is_sales_item": 1, "ravi_show_on_website": 1, **filters}
+			{"disabled": 0, "is_sales_item": 1, "ravi_show_on_webportal": 1, **filters}
 		)
 
 	def has_safety_stock(self, item) -> bool:
@@ -385,14 +385,14 @@ class Catalog:
 
 	def cart_line_items(self, codes: list[str]) -> dict:
 		"""Item code -> the Item a cart line may hold (a sales Item that is, or belongs to, a listed
-		website product, and passes the Safety Stock rule along with its product), or None."""
+		webportal product, and passes the Safety Stock rule along with its product), or None."""
 		codes = list(dict.fromkeys(codes))
 		if not codes:
 			return {}
 		rows = frappe.get_all(
 			"Item",
 			filters={"name": ("in", codes)},
-			fields=[*ITEM_FIELDS, "disabled", "is_sales_item", "ravi_show_on_website"],
+			fields=[*ITEM_FIELDS, "disabled", "is_sales_item", "ravi_show_on_webportal"],
 		)
 		self.load_templates([row.variant_of for row in rows if row.variant_of])
 		items = {}
@@ -405,7 +405,7 @@ class Catalog:
 				and not cint(listed.disabled)
 				and cint(row.is_sales_item)
 				and cint(listed.is_sales_item)
-				and cint(listed.ravi_show_on_website)
+				and cint(listed.ravi_show_on_webportal)
 				and self.has_safety_stock(row)
 				and self.has_safety_stock(listed)
 			):
@@ -426,7 +426,7 @@ class Catalog:
 		for row in frappe.get_all(
 			"Item",
 			filters={"name": ("in", missing)},
-			fields=[*ITEM_FIELDS, "disabled", "is_sales_item", "ravi_show_on_website"],
+			fields=[*ITEM_FIELDS, "disabled", "is_sales_item", "ravi_show_on_webportal"],
 		):
 			self._templates[row.name] = row
 

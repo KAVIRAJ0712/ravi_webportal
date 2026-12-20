@@ -208,7 +208,7 @@ def cancel_order(name: str, customer: str, user: str) -> dict:
 			# a draft cannot be cancelled directly; submitting first keeps the order on record
 			so.submit()
 		so.cancel()
-	so.add_comment("Comment", _("Cancelled by the customer ({0}) from the website.").format(user))
+	so.add_comment("Comment", _("Cancelled by the customer ({0}) from the webportal.").format(user))
 	order = order_detail(so.name, customer)
 	notify_cancellation(so, user, order)
 	return order
@@ -231,9 +231,9 @@ def notify_cancellation(so, user: str, order: dict) -> None:
 		emails.append(
 			{
 				"recipients": [team],
-				"subject": _("Website order {0} cancelled by the customer").format(so.name),
+				"subject": _("Webportal order {0} cancelled by the customer").format(so.name),
 				"message": _(
-					"{0} ({1}) cancelled order {2} ({3}) from the website. Please do not pack it."
+					"{0} ({1}) cancelled order {2} ({3}) from the webportal. Please do not pack it."
 				).format(
 					escape_html(so.customer_name or so.customer),
 					escape_html(user),

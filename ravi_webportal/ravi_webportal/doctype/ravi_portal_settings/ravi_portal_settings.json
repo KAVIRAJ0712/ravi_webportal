@@ -43,7 +43,7 @@
    "reqd": 1
   },
   {
-   "description": "Website orders are booked against this warehouse (when it is not a group). Stock does not limit what distributors can order.",
+   "description": "Webportal orders are booked against this warehouse (when it is not a group). Stock does not limit what distributors can order.",
    "fieldname": "warehouse",
    "fieldtype": "Link",
    "in_list_view": 1,
@@ -56,17 +56,17 @@
    "fieldtype": "Column Break"
   },
   {
-   "description": "Items with Show on Website ticked in this Item Group or the groups under it appear on the portal home page. Each child of this group is a category with its own section; the category's children are the filter chips in that section, and Items deeper down appear under their chip.",
+   "description": "Items with Show on Webportal ticked in this Item Group or the groups under it appear on the portal home page. Each child of this group is a category with its own section; the category's children are the filter chips in that section, and Items deeper down appear under their chip.",
    "fieldname": "root_item_group",
    "fieldtype": "Link",
    "in_list_view": 1,
-   "label": "Website Item Groups Root",
+   "label": "Webportal Item Groups Root",
    "options": "Item Group",
    "reqd": 1
   },
   {
    "default": "1",
-   "description": "Products appear on the portal, and can be ordered, only when the Item's Safety Stock (Item \u2192 Inventory) is above 0. Untick to show every website item.",
+   "description": "Products appear on the portal, and can be ordered, only when the Item's Safety Stock (Item \u2192 Inventory) is above 0. Untick to show every webportal item.",
    "fieldname": "require_safety_stock",
    "fieldtype": "Check",
    "label": "Only Show Items with Safety Stock"
@@ -119,7 +119,7 @@
    "label": "Taxes & Shipping"
   },
   {
-   "description": "Applied to every cart and website order. Leave empty for no tax.",
+   "description": "Applied to every cart and webportal order. Leave empty for no tax.",
    "fieldname": "taxes_and_charges",
    "fieldtype": "Link",
    "label": "Sales Taxes and Charges Template",
@@ -130,7 +130,7 @@
    "fieldtype": "Column Break"
   },
   {
-   "description": "Applied to every cart and website order. Leave empty for free shipping.",
+   "description": "Applied to every cart and webportal order. Leave empty for free shipping.",
    "fieldname": "shipping_rule",
    "fieldtype": "Link",
    "label": "Shipping Rule",
@@ -174,7 +174,7 @@
  "issingle": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-18 16:24:05.472307",
+ "modified": "2026-12-20 22:00:19.000000",
  "modified_by": "Administrator",
  "module": "Ravi Webportal",
  "name": "Ravi Portal Settings",

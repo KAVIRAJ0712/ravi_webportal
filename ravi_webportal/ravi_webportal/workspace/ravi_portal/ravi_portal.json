@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\": \"rw-header\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003e\\u003cb\\u003eRavi Dealer Portal\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"rw-sc-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Website Orders\", \"col\": 3}}, {\"id\": \"rw-sc-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Website Products\", \"col\": 3}}, {\"id\": \"rw-sc-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Portal Settings\", \"col\": 3}}, {\"id\": \"rw-sc-4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Edit Website Pages\", \"col\": 3}}, {\"id\": \"rw-spacer\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"rw-card-0\", \"type\": \"card\", \"data\": {\"card_name\": \"Orders & Customers\", \"col\": 4}}, {\"id\": \"rw-card-1\", \"type\": \"card\", \"data\": {\"card_name\": \"Catalogue\", \"col\": 4}}, {\"id\": \"rw-card-3\", \"type\": \"card\", \"data\": {\"card_name\": \"Taxes & Shipping\", \"col\": 4}}]",
+ "content": "[{\"id\": \"rw-header\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003e\\u003cb\\u003eRavi Webportal\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"rw-sc-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Webportal Orders\", \"col\": 3}}, {\"id\": \"rw-sc-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Webportal Products\", \"col\": 3}}, {\"id\": \"rw-sc-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Portal Settings\", \"col\": 3}}, {\"id\": \"rw-sc-4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Edit Webportal Pages\", \"col\": 3}}, {\"id\": \"rw-spacer\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"rw-card-0\", \"type\": \"card\", \"data\": {\"card_name\": \"Orders & Customers\", \"col\": 4}}, {\"id\": \"rw-card-1\", \"type\": \"card\", \"data\": {\"card_name\": \"Catalogue\", \"col\": 4}}, {\"id\": \"rw-card-3\", \"type\": \"card\", \"data\": {\"card_name\": \"Taxes & Shipping\", \"col\": 4}}]",
  "creation": "2026-12-17 13:49:30.144865",
  "custom_blocks": [],
  "docstatus": 0,
@@ -24,7 +24,7 @@
    "dependencies": "",
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Website Orders",
+   "label": "Webportal Orders",
    "link_count": 0,
    "link_to": "Sales Order",
    "link_type": "DocType",
@@ -169,7 +169,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-17 13:00:00",
+ "modified": "2026-12-20 22:00:19.000000",
  "modified_by": "Administrator",
  "module": "Ravi Webportal",
  "name": "Ravi Portal",
@@ -186,7 +186,7 @@
    "color": "Orange",
    "doc_view": "List",
    "format": "{} To Deliver",
-   "label": "Website Orders",
+   "label": "Webportal Orders",
    "link_to": "Sales Order",
    "stats_filter": "[[\"Sales Order\", \"order_type\", \"=\", \"Shopping Cart\"], [\"Sales Order\", \"status\", \"=\", \"To Deliver and Bill\"]]",
    "type": "DocType"
@@ -194,9 +194,9 @@
   {
    "color": "Green",
    "doc_view": "List",
-   "label": "Website Products",
+   "label": "Webportal Products",
    "link_to": "Item",
-   "stats_filter": "[[\"Item\", \"ravi_show_on_website\", \"=\", 1]]",
+   "stats_filter": "[[\"Item\", \"ravi_show_on_webportal\", \"=\", 1]]",
    "type": "DocType"
   },
   {
@@ -208,7 +208,7 @@
   },
   {
    "color": "Purple",
-   "label": "Edit Website Pages",
+   "label": "Edit Webportal Pages",
    "type": "URL",
    "url": "/builder"
   }
