@@ -51,6 +51,15 @@ def lock_cart(user: str) -> None:
 	frappe.db.get_value("User", user, "name", for_update=True)
 
 
+def delete_order_cart(order, method=None) -> None:
+	"""Delete a Sales Order's used cart along with the order (doc event). The cart only matters while
+	its order exists, and the link between the two would otherwise stop either from being deleted."""
+	for name in frappe.get_all("Ravi Cart", filters={"sales_order": order.name}, pluck="name"):
+		frappe.delete_doc("Ravi Cart", name, force=True, ignore_permissions=True, delete_permanently=True)
+	# the deleted order's saved copy must not name the cart, or Frappe could not restore it
+	order.ravi_cart = None
+
+
 def cart_quantities(cart=None) -> dict:
 	"""{count, quantities} of this cart, or of the signed-in user's open cart."""
 	lines = [(row.item_code, row.qty) for row in cart.items] if cart else open_cart_lines()

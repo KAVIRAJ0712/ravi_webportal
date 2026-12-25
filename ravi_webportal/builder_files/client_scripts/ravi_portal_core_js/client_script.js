@@ -357,9 +357,10 @@
 	Ravi.el = el;
 
 	/*
-	 * Home page Item Group navigation. Links to #group-<slug> (the tiles) scroll to that section on
-	 * this page, landing just below the sticky header; from another page they open the home page
-	 * there. The tile of the section being read is highlighted.
+	 * Home page Item Group navigation. Links to #group-<slug> (the tiles, and on phones the rows of
+	 * the Categories list) scroll to that section on this page, landing just below the sticky header;
+	 * from another page they open the home page there. The link of the section being read is
+	 * highlighted; above the first section that is All Products, whose data-section is empty.
 	 */
 	const headerBottom = () => {
 		const header = document.querySelector(".rv-header-wrap");
@@ -374,12 +375,12 @@
 		const top = section.getBoundingClientRect().top + window.scrollY - headerBottom() - 12;
 		window.scrollTo({ top: Math.max(top, 0), behavior: smooth ? "smooth" : "auto" });
 	};
-	let activeSection = null;
+	let activeSection;
 	const markSection = (id) => {
 		if (id === activeSection) return;
 		activeSection = id;
 		document.querySelectorAll("[data-section]").forEach((link) => {
-			const active = Boolean(id) && link.dataset.section === id;
+			const active = link.dataset.section === (id || "");
 			link.classList.toggle("is-active", active);
 			active ? link.setAttribute("aria-current", "location") : link.removeAttribute("aria-current");
 		});
@@ -411,6 +412,35 @@
 		// arriving at /dealer#group-<slug> from another page: land below the header, not under it
 		const target = location.hash.startsWith("#group-") && document.getElementById(decodeURIComponent(location.hash.slice(1)));
 		if (target) requestAnimationFrame(() => Ravi.scrollToSection(target, false));
+	};
+
+	// phones: the Categories button's list. A tapped row closes it, then the page's click handler scrolls
+	const initCategoryMenu = () => {
+		const menu = document.querySelector("[data-ravi-cats]");
+		if (!menu) return;
+		const button = menu.querySelector(".rv-cats-btn");
+		const isOpen = () => menu.classList.contains("is-open");
+		const setOpen = (open) => {
+			menu.classList.toggle("is-open", open);
+			button.setAttribute("aria-expanded", String(open));
+			document.documentElement.style.overflow = open ? "hidden" : "";
+		};
+		button.addEventListener("click", () => setOpen(!isOpen()));
+		menu.querySelector(".rv-cats-scrim").addEventListener("click", () => setOpen(false));
+		menu.querySelector(".rv-cats-panel").addEventListener("click", (event) => {
+			if (!event.target.closest("a")) return;
+			setOpen(false);
+			button.focus({ preventScroll: true });
+		});
+		document.addEventListener("keydown", (event) => {
+			if (event.key !== "Escape" || !isOpen()) return;
+			setOpen(false);
+			button.focus({ preventScroll: true });
+		});
+		// turned to landscape the list is gone, and must not leave the page unable to scroll
+		window.matchMedia("(max-width: 767px)").addEventListener("change", (event) => {
+			if (!event.matches && isOpen()) setOpen(false);
+		});
 	};
 
 	// a section's View All shows the rest of its products in place, and can fold them away again
@@ -580,6 +610,7 @@
 		initScrollTop();
 		initReveal();
 		initSections();
+		initCategoryMenu();
 		initOutstanding();
 		loadCart();
 		if (Ravi.isLoggedIn() && document.querySelector("[data-ravi-wishlist]")) {

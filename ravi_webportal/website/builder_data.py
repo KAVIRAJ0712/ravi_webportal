@@ -169,7 +169,11 @@ def home(context: PageContext) -> dict:
 	return {
 		"sections": sections,
 		"no_sections": not sections,
+		"has_sections": bool(sections),
 		"tiles": category_tiles(context.sections),
+		# the All Products row of the phones' category list
+		"products_url": f"#{context.sections[0]['anchor']}" if sections else "",
+		"products_count": str(sum(section["total"] for section in context.sections)),
 		"price_notice": notice,
 		"has_price_notice": bool(notice),
 		**account_state(context),
@@ -193,12 +197,14 @@ def home_section(section: dict, context: PageContext, limit: int) -> dict:
 
 
 def category_tiles(sections: list[dict]) -> list[dict]:
-	"""The home page's Item Group shortcuts: one per section, in the same order."""
+	"""The home page's Item Group shortcuts, one per section in the same order: tiles, and on phones
+	the rows of the Categories button's list."""
 	return [
 		{
 			"label": escape_html(section["label"]),
 			"url": f"#{section['anchor']}",
 			"anchor": section["anchor"],
+			"count": str(section["total"]),
 			"icon": CATEGORY_ICONS.get(section["slug"], DEFAULT_CATEGORY_ICON),
 			"colour": TILE_COLOURS[index % len(TILE_COLOURS)],
 		}

@@ -179,6 +179,8 @@ doc_events = {
 	"Item Group": {"validate": "ravi_webportal.shop.catalog.validate_item_group", **_portal_price_events},
 	# one login per distributor: the portal finds the distributor from the login
 	"Customer": {"validate": "ravi_webportal.shop.customer.validate_portal_users"},
+	# an order and the cart it came from link to each other, which would block deleting the order
+	"Sales Order": {"on_trash": "ravi_webportal.shop.cart.delete_order_cart"},
 	**{
 		doctype: _portal_price_events
 		for doctype in ("Price List", "Customer Group", "Selling Settings", "Ravi Portal Settings")

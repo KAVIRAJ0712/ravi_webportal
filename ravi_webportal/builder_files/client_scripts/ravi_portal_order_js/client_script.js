@@ -5,7 +5,7 @@
 	const root = document.getElementById("rv-order");
 	if (!Ravi || !root) return;
 	// the whole rest of the path: order names hold slashes (/dealer/account/orders/SO/2627/1643)
-	const name = decodeURIComponent(location.pathname.replace(/^\/dealer\/dealer/account\/orders\//, "").replace(/\/+$/, ""));
+	const name = decodeURIComponent(location.pathname.replace(/^\/dealer\/account\/orders\//, "").replace(/\/+$/, ""));
 	const banner = document.getElementById("rv-order-message");
 	const BADGE = { placed: "", confirmed: "is-green", dispatched: "is-green", delivered: "is-green", cancelled: "is-red", closed: "is-grey", "on-hold": "is-red" };
 
@@ -83,19 +83,14 @@
 		const items = Ravi.el("div", "rv-panel");
 		items.appendChild(Ravi.el("h2", "", "Items"));
 		order.lines.forEach((line) => {
+			// no product image here, so the row drops the image column the cart's rows have
 			const item = Ravi.el("div", "rv-line");
-			const media = Ravi.el("div", "rv-line-media");
-			if (line.image) {
-				const image = Ravi.el("img");
-				image.src = line.image;
-				image.alt = "";
-				media.appendChild(image);
-			}
+			item.style.gridTemplateColumns = "minmax(0,1fr) auto";
 			const info = Ravi.el("div");
 			const title = Ravi.el(line.url ? "a" : "span", "rv-line-name", line.item_name);
 			if (line.url) title.href = line.url;
 			info.append(title, Ravi.el("div", "rv-line-meta", `SKU: ${line.item_code} · ${line.qty} × ${line.rate_label}`));
-			item.append(media, info, Ravi.el("div", "rv-line-amount", line.amount_label));
+			item.append(info, Ravi.el("div", "rv-line-amount", line.amount_label));
 			items.appendChild(item);
 		});
 

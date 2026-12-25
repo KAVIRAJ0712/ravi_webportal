@@ -6,7 +6,6 @@ from frappe import _
 from frappe.utils import cint, escape_html, flt, formatdate, strip_html_tags
 
 from ravi_webportal.shop import pricing
-from ravi_webportal.shop.catalog import PLACEHOLDER_IMAGE
 from ravi_webportal.shop.settings import get_settings
 from ravi_webportal.shop.utils import PAGE_LENGTH, elevated, money, portal_url
 
@@ -150,10 +149,9 @@ def order_detail(name: str, customer: str) -> dict:
 		frappe.throw(_("Order not found."), frappe.DoesNotExistError)
 	so = frappe.get_doc("Sales Order", name)
 	data = order_row(so)
-	images = line_images([row.item_code for row in so.items])
 	data.update(
 		{
-			"lines": [order_line(row, so.currency, images.get(row.item_code)) for row in so.items],
+			"lines": [order_line(row, so.currency) for row in so.items],
 			"totals": summarize_totals(so),
 			"address": address_text(so.shipping_address or so.address_display),
 			"notes": so.ravi_customer_notes or "",
@@ -255,23 +253,7 @@ def address_text(html: str | None) -> str:
 	return "\n".join(line.strip() for line in text.splitlines() if line.strip())
 
 
-def line_images(codes: list[str]) -> dict[str, str]:
-	"""Item code -> its image, else its template's, for an order's lines in at most two queries."""
-	if not codes:
-		return {}
-	rows = frappe.get_all(
-		"Item", filters={"name": ("in", list(set(codes)))}, fields=["name", "image", "variant_of"]
-	)
-	templates = list({row.variant_of for row in rows if row.variant_of and not row.image})
-	template_images = (
-		dict(frappe.get_all("Item", filters={"name": ("in", templates)}, fields=["name", "image"], as_list=True))
-		if templates
-		else {}
-	)
-	return {row.name: row.image or template_images.get(row.variant_of) or "" for row in rows}
-
-
-def order_line(row, currency: str, image: str | None) -> dict:
+def order_line(row, currency: str) -> dict:
 	return {
 		"item_code": row.item_code,
 		"item_name": row.item_name,
@@ -279,7 +261,6 @@ def order_line(row, currency: str, image: str | None) -> dict:
 		"uom": row.uom or "",
 		"rate_label": money(row.rate, currency),
 		"amount_label": money(row.amount, currency),
-		"image": image or PLACEHOLDER_IMAGE,
 		# products have no pages of their own: every product is on the home page
 		"url": "",
 	}

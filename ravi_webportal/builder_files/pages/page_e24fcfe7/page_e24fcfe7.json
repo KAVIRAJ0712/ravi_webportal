@@ -1848,7 +1848,9 @@
          "visibilityCondition": null
         }
        ],
-       "classes": [],
+       "classes": [
+        "rv-tiles"
+       ],
        "clientScript": {},
        "componentVersion": null,
        "customAttributes": {
@@ -3475,6 +3477,379 @@
         "comesFrom": "dataScript",
         "key": "ravi_webportal.no_sections"
        }
+      },
+      {
+       "attributes": {},
+       "baseStyles": {},
+       "blockId": "dp-cats",
+       "blockName": "Categories menu",
+       "children": [
+        {
+         "attributes": {
+          "type": "button"
+         },
+         "baseStyles": {},
+         "blockId": "dp-cats-btn",
+         "blockName": "Categories button",
+         "children": [],
+         "classes": [
+          "rv-cats-btn"
+         ],
+         "clientScript": {},
+         "componentVersion": null,
+         "customAttributes": {
+          "aria-controls": "rv-cats-panel",
+          "aria-expanded": "false",
+          "aria-label": "Categories"
+         },
+         "dataKey": null,
+         "draggable": false,
+         "dynamicValues": [],
+         "element": "button",
+         "elementBeforeConversion": null,
+         "extendedFromComponent": null,
+         "innerHTML": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/></svg><span>Categories</span><svg class=\"rv-cats-x\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/></svg>",
+         "innerText": null,
+         "isChildOfComponent": null,
+         "isRepeaterBlock": false,
+         "mobileStyles": {},
+         "originalElement": null,
+         "props": {},
+         "referenceBlockId": null,
+         "tabletStyles": {},
+         "visibilityCondition": null
+        },
+        {
+         "attributes": {},
+         "baseStyles": {},
+         "blockId": "dp-cats-scrim",
+         "blockName": "Categories backdrop",
+         "children": [],
+         "classes": [
+          "rv-cats-scrim"
+         ],
+         "clientScript": {},
+         "componentVersion": null,
+         "customAttributes": {},
+         "dataKey": null,
+         "draggable": false,
+         "dynamicValues": [],
+         "element": "div",
+         "elementBeforeConversion": null,
+         "extendedFromComponent": null,
+         "innerHTML": null,
+         "innerText": null,
+         "isChildOfComponent": null,
+         "isRepeaterBlock": false,
+         "mobileStyles": {},
+         "originalElement": null,
+         "props": {},
+         "referenceBlockId": null,
+         "tabletStyles": {},
+         "visibilityCondition": null
+        },
+        {
+         "attributes": {},
+         "baseStyles": {},
+         "blockId": "dp-cats-panel",
+         "blockName": "Categories list",
+         "children": [
+          {
+           "attributes": {
+            "href": "/dealer"
+           },
+           "baseStyles": {},
+           "blockId": "dp-cats-all",
+           "blockName": "All products",
+           "children": [
+            {
+             "attributes": {},
+             "baseStyles": {},
+             "blockId": "dp-cats-all-name",
+             "blockName": "All products name",
+             "children": [],
+             "classes": [],
+             "clientScript": {},
+             "componentVersion": null,
+             "customAttributes": {},
+             "dataKey": null,
+             "draggable": false,
+             "dynamicValues": [],
+             "element": "span",
+             "elementBeforeConversion": null,
+             "extendedFromComponent": null,
+             "innerHTML": "All Products",
+             "innerText": null,
+             "isChildOfComponent": null,
+             "isRepeaterBlock": false,
+             "mobileStyles": {},
+             "originalElement": null,
+             "props": {},
+             "referenceBlockId": null,
+             "tabletStyles": {},
+             "visibilityCondition": null
+            },
+            {
+             "attributes": {},
+             "baseStyles": {},
+             "blockId": "dp-cats-all-count",
+             "blockName": "All products count",
+             "children": [],
+             "classes": [
+              "rv-cats-count"
+             ],
+             "clientScript": {},
+             "componentVersion": null,
+             "customAttributes": {},
+             "dataKey": {
+              "comesFrom": "dataScript",
+              "key": "ravi_webportal.products_count",
+              "property": "innerHTML",
+              "type": "key"
+             },
+             "draggable": false,
+             "dynamicValues": [],
+             "element": "span",
+             "elementBeforeConversion": null,
+             "extendedFromComponent": null,
+             "innerHTML": "0",
+             "innerText": null,
+             "isChildOfComponent": null,
+             "isRepeaterBlock": false,
+             "mobileStyles": {},
+             "originalElement": null,
+             "props": {},
+             "referenceBlockId": null,
+             "tabletStyles": {},
+             "visibilityCondition": null
+            }
+           ],
+           "classes": [
+            "rv-cats-row"
+           ],
+           "clientScript": {},
+           "componentVersion": null,
+           "customAttributes": {
+            "data-section": ""
+           },
+           "dataKey": {
+            "comesFrom": "dataScript",
+            "key": "ravi_webportal.products_url",
+            "property": "href",
+            "type": "attribute"
+           },
+           "draggable": false,
+           "dynamicValues": [],
+           "element": "a",
+           "elementBeforeConversion": null,
+           "extendedFromComponent": null,
+           "innerHTML": null,
+           "innerText": null,
+           "isChildOfComponent": null,
+           "isRepeaterBlock": false,
+           "mobileStyles": {},
+           "originalElement": null,
+           "props": {},
+           "referenceBlockId": null,
+           "tabletStyles": {},
+           "visibilityCondition": null
+          },
+          {
+           "attributes": {},
+           "baseStyles": {},
+           "blockId": "dp-cats-rows",
+           "blockName": "Category rows",
+           "children": [
+            {
+             "attributes": {
+              "href": "/dealer"
+             },
+             "baseStyles": {},
+             "blockId": "dp-cats-row",
+             "blockName": "Category row",
+             "children": [
+              {
+               "attributes": {},
+               "baseStyles": {},
+               "blockId": "dp-cats-row-name",
+               "blockName": "Category row name",
+               "children": [],
+               "classes": [],
+               "clientScript": {},
+               "componentVersion": null,
+               "customAttributes": {},
+               "dataKey": {
+                "comesFrom": "dataScript",
+                "key": "label",
+                "property": "innerHTML",
+                "type": "key"
+               },
+               "draggable": false,
+               "dynamicValues": [],
+               "element": "span",
+               "elementBeforeConversion": null,
+               "extendedFromComponent": null,
+               "innerHTML": "Category",
+               "innerText": null,
+               "isChildOfComponent": null,
+               "isRepeaterBlock": false,
+               "mobileStyles": {},
+               "originalElement": null,
+               "props": {},
+               "referenceBlockId": null,
+               "tabletStyles": {},
+               "visibilityCondition": null
+              },
+              {
+               "attributes": {},
+               "baseStyles": {},
+               "blockId": "dp-cats-row-count",
+               "blockName": "Category row count",
+               "children": [],
+               "classes": [
+                "rv-cats-count"
+               ],
+               "clientScript": {},
+               "componentVersion": null,
+               "customAttributes": {},
+               "dataKey": {
+                "comesFrom": "dataScript",
+                "key": "count",
+                "property": "innerHTML",
+                "type": "key"
+               },
+               "draggable": false,
+               "dynamicValues": [],
+               "element": "span",
+               "elementBeforeConversion": null,
+               "extendedFromComponent": null,
+               "innerHTML": "0",
+               "innerText": null,
+               "isChildOfComponent": null,
+               "isRepeaterBlock": false,
+               "mobileStyles": {},
+               "originalElement": null,
+               "props": {},
+               "referenceBlockId": null,
+               "tabletStyles": {},
+               "visibilityCondition": null
+              }
+             ],
+             "classes": [
+              "rv-cats-row"
+             ],
+             "clientScript": {},
+             "componentVersion": null,
+             "customAttributes": {},
+             "dataKey": {
+              "comesFrom": "dataScript",
+              "key": "url",
+              "property": "href",
+              "type": "attribute"
+             },
+             "draggable": false,
+             "dynamicValues": [
+              {
+               "comesFrom": "dataScript",
+               "key": "anchor",
+               "property": "data-section",
+               "type": "attribute"
+              }
+             ],
+             "element": "a",
+             "elementBeforeConversion": null,
+             "extendedFromComponent": null,
+             "innerHTML": null,
+             "innerText": null,
+             "isChildOfComponent": null,
+             "isRepeaterBlock": false,
+             "mobileStyles": {},
+             "originalElement": null,
+             "props": {},
+             "referenceBlockId": null,
+             "tabletStyles": {},
+             "visibilityCondition": null
+            }
+           ],
+           "classes": [],
+           "clientScript": {},
+           "componentVersion": null,
+           "customAttributes": {},
+           "dataKey": {
+            "comesFrom": "dataScript",
+            "key": "ravi_webportal.tiles"
+           },
+           "draggable": false,
+           "dynamicValues": [],
+           "element": "div",
+           "elementBeforeConversion": null,
+           "extendedFromComponent": null,
+           "innerHTML": null,
+           "innerText": null,
+           "isChildOfComponent": null,
+           "isRepeaterBlock": true,
+           "mobileStyles": {},
+           "originalElement": null,
+           "props": {},
+           "referenceBlockId": null,
+           "tabletStyles": {},
+           "visibilityCondition": null
+          }
+         ],
+         "classes": [
+          "rv-cats-panel"
+         ],
+         "clientScript": {},
+         "componentVersion": null,
+         "customAttributes": {
+          "id": "rv-cats-panel"
+         },
+         "dataKey": null,
+         "draggable": false,
+         "dynamicValues": [],
+         "element": "div",
+         "elementBeforeConversion": null,
+         "extendedFromComponent": null,
+         "innerHTML": null,
+         "innerText": null,
+         "isChildOfComponent": null,
+         "isRepeaterBlock": false,
+         "mobileStyles": {},
+         "originalElement": null,
+         "props": {},
+         "referenceBlockId": null,
+         "tabletStyles": {},
+         "visibilityCondition": null
+        }
+       ],
+       "classes": [
+        "rv-cats"
+       ],
+       "clientScript": {},
+       "componentVersion": null,
+       "customAttributes": {
+        "aria-label": "Product categories",
+        "data-ravi-cats": ""
+       },
+       "dataKey": null,
+       "draggable": false,
+       "dynamicValues": [],
+       "element": "nav",
+       "elementBeforeConversion": null,
+       "extendedFromComponent": null,
+       "innerHTML": null,
+       "innerText": null,
+       "isChildOfComponent": null,
+       "isRepeaterBlock": false,
+       "mobileStyles": {},
+       "originalElement": null,
+       "props": {},
+       "referenceBlockId": null,
+       "tabletStyles": {},
+       "visibilityCondition": {
+        "comesFrom": "dataScript",
+        "key": "ravi_webportal.has_sections"
+       }
       }
      ],
      "classes": [
@@ -4153,7 +4528,7 @@
  "is_standard": 1,
  "is_template": 0,
  "meta_description": "Ravi Products, Karnataka’s Pride since 1966: traditionally ground spices, masalas and pickles from Namma Bengaluru. Shop online.",
- "modified": "2026-12-19 18:00:00.000000",
+ "modified": "2026-12-24 21:28:58.000000",
  "modified_by": "Administrator",
  "name": "page-e24fcfe7",
  "owner": "kavi123@gmail.com",
