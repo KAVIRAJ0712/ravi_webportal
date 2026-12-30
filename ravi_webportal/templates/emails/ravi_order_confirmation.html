@@ -1,8 +1,8 @@
 {# Frappe's Jinja does not autoescape: customer-typed values are escaped here #}
 <div style="font-family: Arial, sans-serif; color: #171717; max-width: 560px;">
-	<h2 style="color: #f06724; margin-bottom: 4px;">{{ _("Thank you for your order!") }}</h2>
+	<h2 style="color: #f06724; margin-bottom: 4px;">{{ _("Your order is updated") if updated else _("Thank you for your order!") }}</h2>
 	<p>{{ _("Hello {0},").format(customer_name or "") | e }}</p>
-	<p>{{ _("We have received your order {0} submitted on {1}. Our team will review and confirm it.").format("<b>" + order.name + "</b>", order.date) }}</p>
+	<p>{{ (_("We have saved your changes to order {0} on {1}. Our team will review and confirm it.") if updated else _("We have received your order {0} submitted on {1}. Our team will review and confirm it.")).format("<b>" + order.name + "</b>", order.date) }}</p>
 	<table style="width: 100%; border-collapse: collapse; margin: 16px 0;">
 		{% for line in order.lines %}
 		<tr>

@@ -5,7 +5,7 @@ from frappe.utils import cint, cstr, flt
 
 from ravi_webportal.shop import pricing
 from ravi_webportal.shop.catalog import PLACEHOLDER_IMAGE, Catalog, card_price
-from ravi_webportal.shop.orders import calculate, make_sales_order, summarize_totals
+from ravi_webportal.shop.orders import calculate, editing_state, make_sales_order, summarize_totals
 from ravi_webportal.shop.utils import money, require_login
 
 # a page sends every change made within its debounce window in one call
@@ -13,6 +13,12 @@ MAX_CHANGES = 50
 # a typed quantity above this is a typing mistake rather than an order (there is no per-item cap)
 MAX_ACCEPTED_QTY = 100_000
 SAVE_ATTEMPTS = 3
+
+
+def not_editing() -> dict:
+	"""Values that make a cart a new order again, not the edit of a draft (checkout.py). A new dict each
+	time, as `frappe.db.set_value` adds its own timestamp to the one it is given."""
+	return {"editing_order": None, "editing_version": None}
 
 
 def session_user() -> str | None:
@@ -56,6 +62,8 @@ def delete_order_cart(order, method=None) -> None:
 	its order exists, and the link between the two would otherwise stop either from being deleted."""
 	for name in frappe.get_all("Ravi Cart", filters={"sales_order": order.name}, pluck="name"):
 		frappe.delete_doc("Ravi Cart", name, force=True, ignore_permissions=True, delete_permanently=True)
+	# an open cart that was editing it keeps its items, as a new order
+	frappe.db.set_value("Ravi Cart", {"editing_order": order.name}, not_editing())
 	# the deleted order's saved copy must not name the cart, or Frappe could not restore it
 	order.ravi_cart = None
 
@@ -153,7 +161,7 @@ class CartView:
 		lines = self.order_lines()
 		if not (lines and distributor and distributor.price_list):
 			return None
-		so = make_sales_order(lines, distributor)
+		so = make_sales_order(lines, distributor, editing_order=self.cart.editing_order)
 		unpriced = {row.item_code for row in so.flags.unpriced_rows}
 		if unpriced:
 			pricing.drop_rows(so, so.flags.unpriced_rows)
@@ -200,11 +208,14 @@ class CartView:
 		return summarize_totals(self.order)
 
 	def as_dict(self) -> dict:
+		distributor = self.catalog.distributor
+		editing = editing_state(self.cart, distributor.customer if distributor else None)
 		return {
 			"lines": self.lines,
 			"count": sum(line["qty"] for line in self.lines),
 			"totals": self.totals(),
-			"can_checkout": self.can_checkout,
+			"can_checkout": self.can_checkout and not (editing and editing["problem"]),
+			"editing": editing,
 		}
 
 
@@ -308,8 +319,10 @@ def allowed_qty(catalog: Catalog, item, qty: int, current: int) -> tuple[int, st
 
 
 def clear() -> dict:
+	"""Empty the cart. A cart that was editing an order stops editing it; the order stays as it was."""
 	cart = get_cart()
 	if cart:
 		cart.set("items", [])
+		cart.update(not_editing())
 		cart.save(ignore_permissions=True)
 	return CartView(cart).as_dict()

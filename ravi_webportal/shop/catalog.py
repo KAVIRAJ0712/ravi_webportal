@@ -17,6 +17,7 @@ ITEM_FIELDS = [
 	"item_group",
 	"image",
 	"stock_uom",
+	"sales_uom",
 	"has_variants",
 	"variant_of",
 	"ravi_pack_size",

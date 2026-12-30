@@ -10,6 +10,8 @@
   "status",
   "sales_order",
   "submission_id",
+  "editing_order",
+  "editing_version",
   "items_section",
   "items"
  ],
@@ -55,6 +57,24 @@
    "read_only": 1
   },
   {
+   "description": "The draft order whose items are in this cart. Submitting the cart updates it.",
+   "fieldname": "editing_order",
+   "fieldtype": "Link",
+   "label": "Editing Order",
+   "no_copy": 1,
+   "options": "Sales Order",
+   "read_only": 1
+  },
+  {
+   "description": "When that order was last saved as the customer began editing it.",
+   "fieldname": "editing_version",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Editing Version",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
    "fieldname": "items_section",
    "fieldtype": "Section Break",
    "label": "Items"
@@ -70,7 +90,7 @@
  "issingle": 0,
  "istable": 0,
  "links": [],
- "modified": "2026-12-01 14:00:00.000000",
+ "modified": "2026-12-28 11:34:00.000000",
  "modified_by": "Administrator",
  "module": "Ravi Webportal",
  "name": "Ravi Cart",

@@ -19,6 +19,29 @@
 	// one id per order: a retry after a network failure sends the same id, so the server returns the order it already made
 	let requestId = null;
 
+	// shown while the cart holds a draft order being edited: submitting then updates that order
+	const banner = Ravi.el("div", "rv-panel");
+	banner.style.cssText = "display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;margin-bottom:24px";
+	banner.hidden = true;
+	const bannerText = Ravi.el("div");
+	const stopEditing = Ravi.el("button", "rv-link", "Stop editing");
+	stopEditing.type = "button";
+	banner.append(bannerText, stopEditing);
+	root.before(banner);
+
+	const showEditing = (editing) => {
+		banner.hidden = !editing;
+		submit.textContent = editing ? "Update Order" : "Submit Order";
+		if (!editing) return;
+		bannerText.textContent = "";
+		const text = Ravi.el("div", "", editing.problem || "Your changes are saved when you press Update Order. Until then the order stays as it was.");
+		text.style.marginTop = "4px";
+		const title = Ravi.el("strong", "", "Editing order " + editing.name);
+		title.style.fontSize = "18px";
+		if (editing.problem) text.style.color = "#9b2316";
+		bannerText.append(title, text);
+	};
+
 	const newRequestId = () => {
 		if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
 		if (window.crypto && crypto.getRandomValues) return Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, "0")).join("");
@@ -73,7 +96,8 @@
 		done.hidden = true;
 		root.hidden = !hasLines;
 		empty.hidden = hasLines;
-		clearButton.hidden = !hasLines;
+		clearButton.hidden = !hasLines || Boolean(cart.editing);
+		showEditing(cart.editing);
 		const rows = new Map(Array.from(lines.querySelectorAll(".rv-line")).map((row) => [row.dataset.item, row]));
 		lines.querySelectorAll(":scope > :not(.rv-line)").forEach((node) => node.remove());
 		cart.lines.forEach((line) => {
@@ -99,12 +123,12 @@
 			.then(render)
 			.catch((error) => Ravi.toast(error.message, "error"));
 
-	const showDone = (order) => {
-		root.hidden = empty.hidden = clearButton.hidden = true;
+	const showDone = (order, edited) => {
+		root.hidden = empty.hidden = clearButton.hidden = banner.hidden = true;
 		Ravi.cart.adopt({});
 		done.textContent = "";
 		const head = Ravi.el("div", "rv-done-head");
-		head.append(Ravi.el("h2", "", "Order submitted"), Ravi.el("span", "rv-badge", order.status));
+		head.append(Ravi.el("h2", "", edited ? "Order updated" : "Order submitted"), Ravi.el("span", "rv-badge", order.status));
 		const details = Ravi.el("dl", "rv-done-details");
 		[
 			["Order ID", order.name],
@@ -119,7 +143,7 @@
 		more.href = "/dealer";
 		const actions = Ravi.el("div", "rv-done-actions");
 		actions.append(view, more);
-		done.append(head, Ravi.el("p", "rv-hint", "Your order is saved as a draft. Our team will review and confirm it."), details, actions);
+		done.append(head, Ravi.el("p", "rv-hint", (edited ? "Your changes are saved." : "Your order is saved as a draft.") + " Our team will review and confirm it."), details, actions);
 		done.hidden = false;
 		done.scrollIntoView({ behavior: "smooth", block: "start" });
 		view.focus({ preventScroll: true });
@@ -138,6 +162,20 @@
 			requestId = null;
 		} catch (error) {
 			Ravi.toast(error.message, "error");
+		}
+	});
+
+	stopEditing.addEventListener("click", async () => {
+		const { name, url } = current.editing;
+		if (!window.confirm(`Stop editing order ${name}? The order stays as it was and your cart is emptied.`)) return;
+		Ravi.busy(stopEditing, true);
+		try {
+			await Ravi.cart.settle();
+			await Ravi.call("cart.clear_cart", {});
+			location.href = url;
+		} catch (error) {
+			Ravi.toast(error.message, "error");
+			Ravi.busy(stopEditing, false);
 		}
 	});
 
@@ -161,12 +199,13 @@
 			await Ravi.cart.settle();
 			if (changing) {
 				await reload();
-				Ravi.showMessage(message, "Your cart was just updated. Please check the total, then press Submit Order again.", "info");
+				Ravi.showMessage(message, `Your cart was just updated. Please check the total, then press ${submit.textContent} again.`, "info");
 				return;
 			}
 			if (!current || !current.can_checkout) return;
 			requestId = requestId || newRequestId();
-			showDone(await Ravi.call("checkout.submit_order", { request_id: requestId, expected_total: current.totals.grand_total }));
+			const edited = Boolean(current.editing);
+			showDone(await Ravi.call("checkout.submit_order", { request_id: requestId, expected_total: current.totals.grand_total }), edited);
 		} catch (error) {
 			if (error.data && error.data.exc_type === "PricesChangedError") {
 				requestId = null;
@@ -174,6 +213,8 @@
 				Ravi.showMessage(message, error.message, "info");
 			} else {
 				Ravi.toast(error.message, "error");
+				// the team may have confirmed or changed the order meanwhile: the page then says so
+				if (current && current.editing) await reload();
 			}
 		} finally {
 			Ravi.busy(submit, false);

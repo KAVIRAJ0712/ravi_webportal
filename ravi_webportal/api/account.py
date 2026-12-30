@@ -3,7 +3,7 @@ from frappe import _
 from frappe.rate_limiter import rate_limit
 from frappe.utils import escape_html
 
-from ravi_webportal.shop import addresses, invoices, orders
+from ravi_webportal.shop import addresses, checkout, invoices, orders
 from ravi_webportal.shop.customer import get_customer, profile, require_customer
 from ravi_webportal.shop.customer import update_profile as save_profile
 from ravi_webportal.shop.settings import get_settings
@@ -117,6 +117,12 @@ def download_invoice(name: str) -> None:
 @frappe.whitelist(methods=["GET"])
 def get_order(name: str) -> dict:
 	return orders.order_detail(name, get_customer(require_login()))
+
+
+@frappe.whitelist(methods=["POST"])
+def edit_order(name: str, cart_items: str | None = None) -> dict:
+	user = require_login()
+	return checkout.start_editing(name, user, get_customer(user), cart_items)
 
 
 @frappe.whitelist(methods=["POST"])

@@ -3,9 +3,10 @@ from urllib.parse import quote
 
 import frappe
 from frappe import _
-from frappe.utils import cint, escape_html, flt, formatdate, strip_html_tags
+from frappe.utils import cint, cstr, escape_html, flt, formatdate, strip_html_tags
 
 from ravi_webportal.shop import pricing
+from ravi_webportal.shop.addresses import list_addresses
 from ravi_webportal.shop.settings import get_settings
 from ravi_webportal.shop.utils import PAGE_LENGTH, elevated, money, portal_url
 
@@ -35,13 +36,16 @@ ORDER_LIST_FIELDS = [
 ]
 
 
-def make_sales_order(lines: list[dict], distributor, address: str | None = None, contact: str | None = None):
+def make_sales_order(
+	lines: list[dict], distributor, contact: str | None = None, editing_order: str | None = None
+):
 	"""A Sales Order for the distributor's cart, priced by ERPNext as in Desk: the rows hold only
-	the item and quantity, and ERPNext sets the UOM, the rate from the distributor's price list and
-	the pricing rules. Rows without a price are listed in `so.flags.unpriced_rows`."""
+	the item and quantity, and ERPNext sets the UOM, the rate from the distributor's price list, the
+	pricing rules and the customer's GST. Rows without a price are listed in `so.flags.unpriced_rows`."""
 	settings = get_settings()
 	so = pricing.new_order(distributor)
-	so.update({"customer_address": address, "shipping_address_name": address, "contact_person": contact})
+	so.update({**order_addresses(distributor.customer, editing_order), "contact_person": contact})
+	set_tax_details(so)
 	is_group_warehouse = frappe.get_cached_value("Warehouse", settings.warehouse, "is_group")
 	warehouse = None if is_group_warehouse else settings.warehouse
 	for line in lines:
@@ -51,12 +55,37 @@ def make_sales_order(lines: list[dict], distributor, address: str | None = None,
 	return so
 
 
+def order_addresses(customer: str, editing_order: str | None = None) -> dict:
+	"""Where the order goes, which also decides its GST. The cart page and checkout both ask here, so
+	they agree on the total. A draft being edited keeps the addresses it has."""
+	if editing_order:
+		draft = frappe.db.get_value(
+			"Sales Order", editing_order, ["customer_address", "shipping_address_name"], as_dict=True
+		)
+		if draft and draft.customer_address:
+			return dict(draft)
+	addresses = list_addresses(customer)
+	address = addresses[0]["name"] if addresses else None
+	return {"customer_address": address, "shipping_address_name": address}
+
+
+def set_tax_details(so) -> None:
+	"""The tax category and tax template ERPNext picks for this customer and address (In-State or
+	Out-State GST), as when the team selects the customer in Desk. An item's GST rate depends on the
+	category, so this comes before pricing."""
+	so.flags.ignore_permissions = True
+	with pricing.pricing_access():
+		so.set_missing_lead_customer_details()
+
+
 def apply_charges(so, settings) -> None:
-	if settings.taxes_and_charges:
+	# ERPNext leaves None when it finds no template for the customer, and "" when no GST applies to them
+	if so.taxes_and_charges is None:
 		so.taxes_and_charges = settings.taxes_and_charges
-		template = frappe.get_cached_doc("Sales Taxes and Charges Template", settings.taxes_and_charges)
-		for row in template.taxes:
-			so.append("taxes", {field: row.get(field) for field in TAX_ROW_FIELDS})
+	if so.taxes_and_charges:
+		template = frappe.get_cached_doc("Sales Taxes and Charges Template", so.taxes_and_charges)
+		# set, not added: ERPNext may have filled these rows in along with the template
+		so.set("taxes", [{field: row.get(field) for field in TAX_ROW_FIELDS} for row in template.taxes])
 	if settings.shipping_rule:
 		so.shipping_rule = settings.shipping_rule
 
@@ -156,6 +185,7 @@ def order_detail(name: str, customer: str) -> dict:
 			"address": address_text(so.shipping_address or so.address_display),
 			"notes": so.ravi_customer_notes or "",
 			"cancel": cancel_option(so),
+			"edit": can_edit(so),
 		}
 	)
 	return data
@@ -183,6 +213,44 @@ def has_open_fulfilment(sales_order: str) -> bool:
 			("Sales Invoice Item", "sales_order"),
 		)
 	)
+
+
+def can_edit(so) -> bool:
+	"""A draft the customer placed on the portal, until the team submits it. A draft the team wrote may
+	hold prices agreed by phone, which pricing it again would lose."""
+	return so.docstatus == 0 and bool(so.ravi_cart) and cancel_option(so) == "self"
+
+
+def edit_problem(so, version: str | None = None) -> str:
+	"""Why this order can't be changed from the portal, or "" when it can. `version` is when the order
+	was last saved as the customer began editing: the team's changes since then must not be lost."""
+	if so.docstatus == 1:
+		return _("Our team has already confirmed order {0}, so it can't be changed here. Please contact us.").format(
+			so.name
+		)
+	if not can_edit(so):
+		return _("Order {0} can't be changed here. Please contact us.").format(so.name)
+	if version and cstr(so.modified) != version:
+		return _(
+			"Our team changed order {0} after you started editing it. Please stop editing, then open the order and edit it again."
+		).format(so.name)
+	return ""
+
+
+def editing_state(cart, customer: str | None) -> dict | None:
+	"""The order the open cart is editing, for the cart page, and why it can't be saved, if it can't."""
+	if not (cart and cart.editing_order):
+		return None
+	fields = ["name", "customer", "docstatus", "status", "modified", "ravi_cart"]
+	fields += ["advance_paid", "per_billed", "per_delivered"]
+	so = frappe.db.get_value("Sales Order", cart.editing_order, fields, as_dict=True)
+	if not so or so.customer != customer:
+		return {"name": cart.editing_order, "url": portal_url("account/orders"), "problem": _("Order not found.")}
+	return {
+		"name": so.name,
+		"url": portal_url("account/orders/" + quote(so.name, safe="/")),
+		"problem": edit_problem(so, cart.editing_version),
+	}
 
 
 def cancel_order(name: str, customer: str, user: str) -> dict:

@@ -54,9 +54,62 @@
 		return box;
 	};
 
+	// the order's items go into the cart, and submitting the cart updates the order
+	const editControl = (order) => {
+		const box = Ravi.el("div");
+		box.style.cssText = "display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center";
+		const start = Ravi.el("button", "rv-btn", "Edit order");
+		start.type = "button";
+		const reset = () => {
+			box.textContent = "";
+			box.style.flexBasis = "";
+			box.appendChild(start);
+			start.focus();
+		};
+		// cartItems: what to do with the items already in the cart, once the distributor has chosen
+		const edit = async (button, cartItems) => {
+			Ravi.busy(button, true);
+			const others = Array.from(box.querySelectorAll("button")).filter((other) => other !== button);
+			others.forEach((other) => (other.disabled = true));
+			try {
+				await Ravi.cart.settle();
+				const result = await Ravi.call("account.edit_order", { name: order.name, cart_items: cartItems });
+				if (!result.confirm) {
+					location.href = result.url;
+					return;
+				}
+				ask(result.editing);
+			} catch (error) {
+				Ravi.toast(error.message, "error");
+			}
+			Ravi.busy(button, false);
+			others.forEach((other) => (other.disabled = false));
+		};
+		const ask = (editing) => {
+			box.textContent = "";
+			box.style.flexBasis = "100%";
+			const question = Ravi.el("span", "", editing ? `Your cart has unsaved changes to order ${editing}. They will be lost if you replace the cart.` : "Your cart already has items. What do you want to do?");
+			question.style.cssText = "font-weight:700;flex-basis:100%";
+			const choice = (className, label, action) => {
+				const button = Ravi.el("button", className, label);
+				button.type = "button";
+				button.addEventListener("click", () => action(button));
+				return button;
+			};
+			const replace = choice("rv-btn", "Replace cart", (button) => edit(button, "replace"));
+			box.append(question, replace);
+			if (!editing) box.appendChild(choice("rv-btn rv-btn-outline", "Add cart items to this order", (button) => edit(button, "add")));
+			box.appendChild(choice("rv-link", "Don't edit", reset));
+			replace.focus();
+		};
+		start.addEventListener("click", () => edit(start));
+		box.appendChild(start);
+		return box;
+	};
+
 	const statusNote = (order) => {
 		if (order.state === "cancelled") return "This order has been cancelled.";
-		if (order.state === "placed") return "Submitted as a draft. Our team will review and confirm it.";
+		if (order.state === "placed") return "Submitted as a draft. Our team will review and confirm it." + (order.edit ? " You can edit it until then." : "");
 		return "";
 	};
 
@@ -73,6 +126,7 @@
 		if (note) head.appendChild(Ravi.el("p", "", note));
 		const actions = Ravi.el("div");
 		actions.style.cssText = "display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:16px";
+		if (order.edit) actions.appendChild(editControl(order));
 		if (order.cancel === "self") actions.appendChild(cancelControl(order));
 		if (order.cancel === "contact") {
 			const text = `Need to cancel? Our team is already preparing this order, so please contact us with your order number ${order.name}.`;
